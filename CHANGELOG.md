@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Use the configured repository when PSResourceGet restores build dependencies,
+  preventing Microsoft Artifact Registry lookups for dependencies intended for
+  PSGallery.
+
 ## [0.20.0] - 2026-07-02
 
 ### Fixed
