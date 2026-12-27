@@ -270,12 +270,12 @@ Describe 'DSC configuration retry commands' -Tag 'Public' {
 
             Mock -CommandName Start-Sleep -MockWith {
                 # Simulate the runner resuming later than the requested delay.
-                [System.Threading.Thread]::Sleep(3200)
+                [System.Threading.Thread]::Sleep(10200)
             }
 
             {
                 & $script:module {
-                    Invoke-DscConfigurationWithRetry -CommandName 'Get-DscConfiguration' -RetryTimeout ([System.TimeSpan]::FromSeconds(3))
+                    Invoke-DscConfigurationWithRetry -CommandName 'Get-DscConfiguration' -RetryTimeout ([System.TimeSpan]::FromSeconds(10))
                 }
             } | Should -Throw -ExpectedMessage $message -ErrorId 'MI RESULT 1,Get-DscConfiguration'
 
