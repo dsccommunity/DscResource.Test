@@ -44,9 +44,11 @@ Install the module from the PowerShell Gallery:
 Install-Module DscResource.test
 ```
 
-Execute against a Built module:
+Import Pester 5 before running the tests against a built module. Pester 6 does
+not have the type that the command needs:
 
 ```PowerShell
+Import-Module -Name 'Pester' -MaximumVersion '5.99.99'
 Invoke-DscResourceTest -Module UpdateServicesDsc
 ```
 
@@ -398,6 +400,11 @@ This command will initialize the test environment for Integration testing
 the DSC_Firewall DSC resource in the NetworkingDsc DSC resource module.
 
 ### `Invoke-DscResourceTest`
+
+Run `Import-Module -Name 'Pester' -MaximumVersion '5.99.99'` before the first
+call to `Invoke-DscResourceTest` in each PowerShell session. PowerShell needs
+the `[Pester.OutputTypes]` type even when you omit the `Show` parameter. Pester
+4 and 5 have it, Pester 6 does not.
 
 This cmdlet behaves differently between Pester 4 and Pester 5. For Pester 5
 the cmdlet has been made so that it can run on any module by providing
