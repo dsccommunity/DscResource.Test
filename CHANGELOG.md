@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Use the configured repository when PSResourceGet restores build dependencies,
   preventing Microsoft Artifact Registry lookups for dependencies intended for
   PSGallery.
+- Updated the README to show how to import Pester 4 or 5 before running
+  `Invoke-DscResourceTest` to avoid a missing `[Pester.OutputTypes]` error
+  ([#119](https://github.com/dsccommunity/DscResource.Test/issues/119)).
 
 ## [0.20.0] - 2026-07-02
 
