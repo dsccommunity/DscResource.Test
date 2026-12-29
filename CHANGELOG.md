@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add `Get-DscConfigurationWithRetry` and `Test-DscConfigurationWithRetry`
+  for integration tests that encounter the intermittent LCM consistency-check
+  race ([issue #181](https://github.com/dsccommunity/DscResource.Test/issues/181)).
+
 ### Fixed
 
 - Use the configured repository when PSResourceGet restores build dependencies,

@@ -129,6 +129,35 @@ Clear-DscLcmConfiguration
 
 This command will Stop the DSC LCM and clear out any DSC configurations.
 
+### `Get-DscConfigurationWithRetry`
+
+Gets the local DSC configuration synchronously. Use this command in integration
+tests when a background LCM consistency check can start after the LCM has
+reported that it is idle.
+
+The command retries only the known English CIM error that indicates a
+consistency check or pull operation is in progress. It waits one second between
+attempts within a 30-second retry window, and throws the error if it cannot
+retry within that window. The window does not interrupt an ongoing DSC call.
+Other errors are thrown immediately. Retry and recovery messages are written
+to the verbose stream.
+
+#### Syntax
+
+```plaintext
+Get-DscConfigurationWithRetry [<CommonParameters>]
+```
+
+#### Outputs
+
+The output from a successful call to `Get-DscConfiguration`.
+
+#### Example
+
+```powershell
+Get-DscConfigurationWithRetry -Verbose -ErrorAction Stop
+```
+
 ### `Get-DscResourceTestContainer`
 
 This command will return a container for each available HQRM test script.
@@ -576,6 +605,29 @@ Restore-TestEnvironment -TestEnvironment $script:testEnvironment
 This will restore the test environment and use the values that is provided
 in the hashtable passed to the command. The hasttable that is passed should
 have been created by `Initialize-TestEnvironment`.
+
+### `Test-DscConfigurationWithRetry`
+
+Tests the local DSC configuration synchronously. The command uses the same
+retry behavior as `Get-DscConfigurationWithRetry`, but calls
+`Test-DscConfiguration`. A successful result indicating that the configuration
+is not compliant is returned unchanged and is not retried.
+
+#### Syntax
+
+```plaintext
+Test-DscConfigurationWithRetry [<CommonParameters>]
+```
+
+#### Outputs
+
+The output from a successful call to `Test-DscConfiguration`.
+
+#### Example
+
+```powershell
+Test-DscConfigurationWithRetry -Verbose -ErrorAction Stop
+```
 
 ### `Wait-ForIdleLcm`
 
