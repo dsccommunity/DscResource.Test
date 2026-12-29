@@ -12,6 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Use the configured repository when PSResourceGet restores build dependencies,
   preventing Microsoft Artifact Registry lookups for dependencies intended for
   PSGallery.
+- `Set-EnvironmentVariable`
+  - Restored and expanded cross-platform unit tests in
+    `tests/Unit/Private/Set-EnvironmentVariable.Tests.ps1` and extracted
+    private wrapper `Set-SystemEnvironmentVariable` with Process-scoped unit
+    tests so environment variable writes are mocked safely without touching
+    Machine or User registry state
+    [#144](https://github.com/dsccommunity/DscResource.Test/issues/144).
 
 ## [0.20.0] - 2026-07-02
 
