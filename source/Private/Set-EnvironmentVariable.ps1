@@ -35,12 +35,12 @@ function Set-EnvironmentVariable
 
     if ($Machine.IsPresent)
     {
-        [Environment]::SetEnvironmentVariable($Name, $Value, 'Machine')
+        Set-SystemEnvironmentVariable -Name $Name -Value $Value -Target 'Machine'
         Set-Item -Path "env:\$Name" -Value $Value
     }
     else
     {
-        [Environment]::SetEnvironmentVariable($Name, $Value, 'User')
+        Set-SystemEnvironmentVariable -Name $Name -Value $Value -Target 'User'
         Set-Item -Path "env:\$Name" -Value $Value
     }
 }
