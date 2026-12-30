@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added `Common Tests - Validate Markdown Files` to the Pester 5 HQRM tests.
+  Markdown style errors fail the build. If npm is unavailable, the test
+  warns and skips ([#55](https://github.com/dsccommunity/DscResource.Test/issues/55)).
+
 ### Fixed
 
 - Use the configured repository when PSResourceGet restores build dependencies,
