@@ -26,7 +26,7 @@ exit 0
             $arguments = Get-Content -Path "$TestDrive/arguments.txt"
             $arguments | Should -Contain '--config'
             $configPath = $arguments[$arguments.IndexOf('--config') + 1]
-            Get-Content -LiteralPath $configPath -Raw | Should -Be (Get-Content -LiteralPath "$PSScriptRoot/../../.markdownlint.json" -Raw)
+            Get-Content -LiteralPath $configPath | Should -Be (Get-Content -LiteralPath "$PSScriptRoot/../../.markdownlint.json")
 
             $files = @($arguments | Where-Object -FilterScript { $_ -like '*.md' })
             $files | Should -HaveCount 1
