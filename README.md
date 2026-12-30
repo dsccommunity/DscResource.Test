@@ -1024,6 +1024,34 @@ $container = New-PesterContainer -Path "$pathToHQRMTests/Localization.builtModul
 Invoke-Pester -Container $container -Output Detailed
 ```
 
+### MarkdownFiles.common
+
+The `Common Tests - Validate Markdown Files` test checks `.md` files in the
+project root (`ProjectPath`) and recursively under `SourcePath`. It respects
+`ExcludeSourceFile` for source files. It uses the project's `.markdownlint.json`
+if present and the [shared rules](source/Config/markdownlint.json) otherwise.
+
+#### Checking Markdown style locally
+
+For projects that run the shared HQRM tests on pull requests, Markdown
+style errors fail the build. Install [Node.js](https://nodejs.org/en/download/)
+22 or later with npm to check your changes locally. Without npm, the test
+prints a warning and skips so the other tests can continue.
+
+Run this command from the project root, replacing `source` with your
+source folder name if needed. If your project has no `.markdownlint.json`,
+add `--config <path>` before the file patterns and replace `<path>` with the
+path to `Config/markdownlint.json` in the DscResource.Test module.
+
+```powershell
+npm exec --yes --ignore-scripts '--' `
+    markdownlint-cli@0.50.1 `
+    '*.md' 'source/**/*.md'
+```
+
+The command doesn't read `ExcludeSourceFile`. To skip a folder locally,
+append an option such as `--ignore 'source/Examples'`.
+
 ### MarkdownLinks.common
 
 #### Parameters
